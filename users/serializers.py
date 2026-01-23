@@ -8,8 +8,11 @@ class UserSerializer(ModelSerializer):
 
     class Meta:
         model = User
-        fields = ('id', 'phone', 'first_name', 'last_name', 'father_name', 'email', 'password', 'language')
-        extra_kwargs = {'password': {'write_only': True}}
+        fields = ('id', 'phone', 'first_name', 'last_name', 'father_name', 'email', 'password', 'language', 'is_staff')
+        extra_kwargs = {
+            'password': {'write_only': True},
+            'is_staff': {'read_only': True},
+        }
 
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
