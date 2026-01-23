@@ -11,7 +11,7 @@ from .serializers import (
 from utils.serializers import IdNameSerializer, SelectSerializer
 
 
-class DiseaseViewSet(ModelViewSet):
+class VoiceViewSet(ModelViewSet):
     queryset = Voice.objects.filter(is_active=True).order_by("-id")
     http_method_names = ['get', 'patch']
 

@@ -1,10 +1,10 @@
 from django.urls import path, include
 from rest_framework import routers
 
-from .views import MediaCreateView, DiseaseViewSet, MediaDeleteView
+from .views import MediaCreateView, VoiceViewSet, MediaDeleteView
 
 router = routers.DefaultRouter(trailing_slash=False)
-router.register('diseases', DiseaseViewSet)
+router.register('voices', VoiceViewSet)
 
 
 urlpatterns = [
