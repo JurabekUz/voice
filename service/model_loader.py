@@ -9,10 +9,11 @@ def load_model(file_path: str, code: str):
     """
     Load ML model ONCE per DataModel
     """
-    if code in {"svm", "knn", "rf", 'xgb'}:
+    if code.lower() in {"svm", "knn", "rf", 'xgb'}:
         with h5py.File(file_path, "r") as f:
             blob = bytes(f["pickle"][()])
         obj = pickle.loads(blob)
+        print(obj)
 
         return {
             "type": "sklearn",
@@ -20,7 +21,7 @@ def load_model(file_path: str, code: str):
             "classes": obj["classes_"],
         }
 
-    elif code in {"cnn", "lstm", 'rnn'}:
+    elif code.lower() in {"cnn", "lstm", 'rnn', 'lcnn'}:
         model = tf.keras.models.load_model(file_path)
         return {
             "type": "tensorflow",
