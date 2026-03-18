@@ -14,9 +14,8 @@ from config.settings import BASE_DIR
 from .filters import PredictHistoryFilter
 from .models import Voice, DataModel, PredictHistory
 from .one_model import ModelRegistry
-from .serializers import PredictHistorySerializer, VoicePredictRequestSerializer, VoicePredictResponseSerializer, \
+from .serializers import VoicePredictRequestSerializer, VoicePredictResponseSerializer, \
     PredictHistoryListSerializer
-from .predictor import predict_with_model
 from utils.exceptions import CommonException as AudioServiceException
 
 
